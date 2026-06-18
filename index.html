@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mockup Media Pembelajaran Translasi - Fitri Andriyani</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: radial-gradient(circle at top left, #0f172a, #020617);
+        }
+        .heading-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        /* Custom Scrollbar for Left Panel Content */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(30, 41, 59, 0.5);
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(99, 102, 241, 0.4);
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(99, 102, 241, 0.7);
+        }
+        /* Grid Canvas Styling */
+        .grid-bg {
+            background-size: 20px 20px;
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+        }
+    </style>
+</head>
+<body class="min-h-screen w-screen flex items-center justify-center p-4 overflow-x-hidden">
+
+    <!-- Outer Tablet Shell to enforce 16:9 Aspect Ratio on Large Screens -->
+    <div class="w-full max-w-[1280px] aspect-[16/9] bg-slate-900/90 border border-slate-750 rounded-2xl shadow-2xl shadow-indigo-950/40 flex flex-col overflow-hidden relative">
+        
+        <!-- TOP APP BAR -->
+        <header class="h-[10%] bg-slate-950 border-b border-slate-800 flex items-center justify-between px-6 z-10">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-indigo-500 to-cyan-400 flex items-center justify-center shadow-lg shadow-indigo-500/20">
+                    <i class="fa-solid fa-car-side text-slate-950 font-bold text-sm"></i>
+                </div>
+                <div>
+                    <h1 class="text-white font-extrabold text-sm tracking-wide heading-font">TRA-MATH v1.0</h1>
+                    <p class="text-xs text-slate-400">Media Pembelajaran: Translasi (Pergeseran) Kelas XI</p>
+                </div>
+            </div>
+
+            <!-- Author & School Info -->
+            <div class="text-right">
+                <div class="text-xs font-bold text-slate-200">Fitri Andriyani, S.Pd.</div>
+                <div class="text-[10px] text-cyan-400 font-medium">SMA Muhammadiyah 10 GKB Gresik</div>
+            </div>
+        </header>
+
+        <!-- MAIN DASHBOARD SPLIT VIEW (Left Panel & Right Panel) -->
+        <main class="h-[90%] w-full flex">
+            
+            <!-- LEFT PANEL: Features & Content (50%) -->
+            <section class="w-1/2 h-full border-r border-slate-800 flex flex-col bg-slate-900/50">
+                
+                <!-- Tab Controls -->
+                <div class="flex border-b border-slate-800 bg-slate-950/60 p-2 gap-1 shrink-0">
+                    <button onclick="switchTab('tujuan')" id="tab-tujuan" class="flex-1 py-2 px-3 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-2 text-indigo-400 bg-indigo-950/40 border border-indigo-900/50">
+                        <i class="fa-solid fa-bullseye"></i> Tujuan
+                    </button>
+                    <button onclick="switchTab('materi')" id="tab-materi" class="flex-1 py-2 px-3 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-2 text-slate-400 hover:text-slate-200">
+                        <i class="fa-solid fa-book-open"></i> Materi
+                    </button>
+                    <button onclick="switchTab('evaluasi')" id="tab-evaluasi" class="flex-1 py-2 px-3 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-2 text-slate-400 hover:text-slate-200">
+                        <i class="fa-solid fa-graduation-cap"></i> Evaluasi
+                    </button>
+                </div>
+
+                <!-- Tab Contents Container -->
+                <div class="flex-grow overflow-y-auto p-5 custom-scrollbar relative">
+                    
+                    <!-- 1. TUJUAN PEMBELAJARAN TAB -->
+                    <div id="content-tujuan" class="space-y-4">
+                        <div class="bg-indigo-950/20 border border-indigo-500/10 rounded-xl p-4">
+                            <h3 class="text-cyan-400 font-bold text-base mb-2 heading-font flex items-center gap-2">
+                                <i class="fa-solid fa-star-of-life animate-spin text-xs"></i> Selamat Datang!
+                            </h3>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Halo peserta didik Fase F Kelas XI! Selamat datang di modul interaktif Translasi. Media ini dirancang untuk membantumu memvisualisasikan konsep pergeseran koordinat geometris secara nyata, dikombinasikan dengan teknologi simulasi 3D dan Augmented Reality (AR).
+                            </p>
+                        </div>
+
+                        <div class="space-y-3">
+                            <h4 class="text-white font-bold text-xs uppercase tracking-wider text-slate-400">Tujuan Pembelajaran</h4>
+                            
+                            <!-- Goal Card 1 -->
+                            <div class="flex gap-3 bg-slate-950/40 p-3 rounded-lg border border-slate-800">
+                                <div class="w-6 h-6 rounded-full bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-check text-emerald-400 text-xs"></i>
+                                </div>
+                                <div class="text-xs">
+                                    <span class="text-white font-semibold block">Konsep Geometris & Aljabar</span>
+                                    <span class="text-slate-400">Peserta didik mampu menjelaskan konsep translasi (pergeseran) pada bidang Kartesius secara geometris dan aljabar dengan tepat.</span>
+                                </div>
+                            </div>
+
+                            <!-- Goal Card 2 -->
+                            <div class="flex gap-3 bg-slate-950/40 p-3 rounded-lg border border-slate-800">
+                                <div class="w-6 h-6 rounded-full bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-check text-emerald-400 text-xs"></i>
+                                </div>
+                                <div class="text-xs">
+                                    <span class="text-white font-semibold block">Penentuan Bayangan</span>
+                                    <span class="text-slate-400">Peserta didik mampu menentukan hasil bayangan titik, garis, dan kurva yang ditranslasikan oleh suatu matriks pergeseran 
+                                        <math display="math"><mi>T</mi><mo>=</mo><mrow><mo>(</mo><mtable><mtr><mtd><mi>a</mi></mtd></mtr><mtr><mtd><mi>b</mi></mtd></mtr></mtable><mo>)</mo></mrow></math>.
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Goal Card 3 -->
+                            <div class="flex gap-3 bg-slate-950/40 p-3 rounded-lg border border-slate-800">
+                                <div class="w-6 h-6 rounded-full bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-check text-emerald-400 text-xs"></i>
+                                </div>
+                                <div class="text-xs">
+                                    <span class="text-white font-semibold block">Pemecahan Masalah Kontekstual</span>
+                                    <span class="text-slate-400">Peserta didik dapat menyelesaikan masalah nyata yang berkaitan dengan pergeseran objek (mobil) menggunakan visualisasi 3D/AR.</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Info Card -->
+                        <div class="bg-slate-950/80 p-3 rounded-lg flex items-center gap-3 border border-slate-850">
+                            <i class="fa-solid fa-circle-info text-cyan-400 text-lg"></i>
+                            <p class="text-[11px] text-slate-400 leading-snug">
+                                <strong class="text-slate-300">Tips Belajar:</strong> Pelajari terlebih dahulu uraian materi, kemudian cobalah memainkan simulasi mobil di sebelah kanan layar sebelum mengerjakan Evaluasi Mandiri.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 2. URAIAN MATERI TAB (With Interactive Coordinate Simulator) -->
+                    <div id="content-materi" class="hidden space-y-4">
+                        <div class="bg-indigo-950/20 border border-indigo-500/10 p-3 rounded-xl">
+                            <h3 class="text-white font-bold text-xs uppercase tracking-wider mb-2 text-indigo-400">Definisi Translasi</h3>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Translasi (Pergeseran) adalah suatu transformasi geometri yang memindahkan setiap titik pada bidang koordinat Kartesius dengan jarak dan arah tertentu yang dinyatakan oleh matriks translasi atau vektor kolom 
+                                <math display="math"><mi>T</mi><mo>=</mo><mrow><mo>(</mo><mtable><mtr><mtd><mi>a</mi></mtd></mtr><mtr><mtd><mi>b</mi></mtd></mtr></mtable><mo>)</mo></mrow></math> di mana <strong>a</strong> mewakili pergeseran horizontal (kanan-kiri) dan <strong>b</strong> mewakili pergeseran vertikal (atas-bawah).
+                            </p>
+                        </div>
+
+                        <div class="bg-slate-950/60 border border-slate-800 p-3 rounded-xl space-y-2">
+                            <h4 class="text-white font-bold text-xs text-cyan-400 flex items-center justify-between">
+                                <span>Rumus Umum Translasi Titik</span>
+                                <span class="bg-slate-900 px-2 py-0.5 rounded text-[10px] border border-slate-850 font-mono text-cyan-300">Fase F - Matematika</span>
+                            </h4>
+                            <div class="p-3 bg-slate-900 rounded-lg flex items-center justify-center border border-slate-850">
+                                <!-- MathML representation of the translation formula -->
+                                <math display="math">
+                                    <mi>P</mi>
+                                    <mo>(</mo>
+                                    <mi>x</mi>
+                                    <mo>,</mo>
+                                    <mi>y</mi>
+                                    <mo>)</mo>
+                                    <mover><mo>&rarr;</mo><mrow><mi>T</mi><mo>=</mo><mrow><mo>(</mo><mtable><mtr><mtd><mi>a</mi></mtd></mtr><mtr><mtd><mi>b</mi></mtd></mtr></mtable><mo>)</mo></mrow></mrow></mover>
+                                    <msup><mi>P</mi><mo>′</mo></msup>
+                                    <mo>(</mo>
+                                    <mi>x</mi>
+                                    <mo>+</mo>
+                                    <mi>a</mi>
+                                    <mo>,</mo>
+                                    <mi>y</mi>
+                                    <mo>+</mo>
+                                    <mi>b</mi>
+                                    <mo>)</mo>
+                                </math>
+                            </div>
+                        </div>
+
+                        <!-- MINI INTERACTIVE GRID SIMULATOR -->
+                        <div class="bg-slate-950/40 border border-slate-800 p-3 rounded-xl space-y-3">
+                            <div>
+                                <span class="text-white font-bold text-xs block">Eksperimen Koordinat Mandiri</span>
+                                <span class="text-[10px] text-slate-400">Atur nilai titik asal dan nilai translasi untuk melihat pergeseran titik secara langsung.</span>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3 bg-slate-950/80 p-3 rounded-lg border border-slate-850">
+                                <!-- Inputs -->
+                                <div class="space-y-2 text-xs">
+                                    <div class="flex justify-between items-center">
+                                        <label class="text-slate-300">Titik Awal P(x, y):</label>
+                                        <div class="flex gap-1">
+                                            <input type="number" id="sim-x" value="2" class="w-10 bg-slate-900 text-center text-cyan-400 rounded border border-slate-700 py-0.5">
+                                            <input type="number" id="sim-y" value="1" class="w-10 bg-slate-900 text-center text-cyan-400 rounded border border-slate-700 py-0.5">
+                                        </div>
+                                    </div>
+                                    <div class="flex justify-between items-center">
+                                        <label class="text-slate-300">Translasi T(a, b):</label>
+                                        <div class="flex gap-1">
+                                            <input type="number" id="sim-a" value="3" class="w-10 bg-slate-900 text-center text-indigo-400 rounded border border-slate-700 py-0.5">
+                                            <input type="number" id="sim-b" value="2" class="w-10 bg-slate-900 text-center text-indigo-400 rounded border border-slate-700 py-0.5">
+                                        </div>
+                                    </div>
+                                    <button onclick="calculateTranslasi()" class="w-full bg-gradient-to-r from-indigo-600 to-cyan-500 hover:from-indigo-500 hover:to-cyan-400 text-slate-950 font-extrabold text-[11px] py-1.5 px-3 rounded transition-all flex items-center justify-center gap-1.5 uppercase tracking-wide">
+                                        <i class="fa-solid fa-calculator"></i> Proses Translasi
+                                    </button>
+                                </div>
+                                <!-- Computed Result Output -->
+                                <div class="bg-slate-900/90 rounded border border-slate-800 p-3 flex flex-col justify-center items-center text-center">
+                                    <span class="text-[10px] text-slate-400 uppercase tracking-widest font-bold">Koordinat Akhir</span>
+                                    <span id="sim-result" class="text-lg font-extrabold text-emerald-400 heading-font mt-1">P'(5, 3)</span>
+                                    <p class="text-[9px] text-slate-500 mt-1 leading-tight">x' = 2 + 3 = 5<br>y' = 1 + 2 = 3</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. EVALUASI (10 SOAL) TAB -->
+                    <div id="content-evaluasi" class="hidden space-y-4">
+                        
+                        <!-- Quiz Start screen -->
+                        <div id="quiz-intro" class="space-y-4">
+                            <div class="bg-indigo-950/20 border border-indigo-500/10 p-4 rounded-xl text-center space-y-3">
+                                <div class="w-12 h-12 bg-indigo-500/10 border border-indigo-500/20 rounded-full flex items-center justify-center mx-auto text-xl text-indigo-400">
+                                    <i class="fa-solid fa-list-check"></i>
+                                </div>
+                                <div class="space-y-1">
+                                    <h3 class="text-white font-bold text-sm heading-font">Evaluasi Kompetensi Mandiri</h3>
+                                    <p class="text-xs text-slate-400">Uji pemahamanmu tentang materi translasi dengan menjawab 10 soal pilihan ganda.</p>
+                                </div>
+                                <div class="flex items-center justify-center gap-6 text-slate-400 text-xs py-2">
+                                    <span><i class="fa-solid fa-file-lines text-cyan-400 mr-1.5"></i> 10 Soal</span>
+                                    <span><i class="fa-solid fa-circle-check text-emerald-400 mr-1.5"></i> 5 Opsi (A-E)</span>
+                                </div>
+                                <button onclick="startQuiz()" class="bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-extrabold text-xs py-2.5 px-6 rounded-lg transition-all shadow-lg shadow-cyan-400/15 uppercase tracking-wider">
+                                    Mulai Kuis Sekarang
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Quiz Active Question Panel -->
+                        <div id="quiz-panel" class="hidden space-y-3">
+                            <div class="flex items-center justify-between text-xs text-slate-400">
+                                <span class="bg-slate-950 px-2.5 py-1 rounded-full border border-slate-800 text-cyan-300 font-bold" id="quiz-question-number">Soal 1 dari 10</span>
+                                <span class="text-slate-400" id="quiz-progress-percent">Selesai: 0%</span>
+                            </div>
+
+                            <!-- Progress Bar -->
+                            <div class="w-full bg-slate-950 h-1.5 rounded-full overflow-hidden border border-slate-850">
+                                <div id="quiz-progress-bar" class="bg-gradient-to-r from-indigo-500 to-cyan-400 h-full transition-all duration-300" style="width: 10%;"></div>
+                            </div>
+
+                            <!-- Question Text -->
+                            <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-850">
+                                <p id="quiz-question-text" class="text-xs text-white leading-relaxed font-semibold">Bayangan titik A(3, -5) oleh translasi T = (-2, 4) adalah...</p>
+                            </div>
+
+                            <!-- Options List -->
+                            <div class="space-y-2" id="quiz-options">
+                                <!-- Dynamically Rendered Option Buttons -->
+                            </div>
+
+                            <!-- Navigation Controls -->
+                            <div class="flex justify-between items-center pt-2">
+                                <button onclick="prevQuestion()" id="btn-quiz-prev" class="px-4 py-2 bg-slate-950 hover:bg-slate-850 text-slate-400 hover:text-slate-200 border border-slate-800 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all">
+                                    <i class="fa-solid fa-arrow-left"></i> Sebelumnya
+                                </button>
+                                <button onclick="nextQuestion()" id="btn-quiz-next" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all">
+                                    Berikutnya <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Quiz Result / Score Card -->
+                        <div id="quiz-result-panel" class="hidden space-y-4">
+                            <div class="bg-slate-950 border border-slate-800 p-5 rounded-2xl text-center space-y-4">
+                                <span class="text-xs uppercase tracking-widest text-slate-400 font-extrabold block">Hasil Penilaian</span>
+                                
+                                <div class="relative w-28 h-28 mx-auto flex items-center justify-center">
+                                    <!-- Radial Score Track Placeholder -->
+                                    <div class="absolute inset-0 rounded-full border-4 border-slate-800"></div>
+                                    <div class="absolute inset-0 rounded-full border-4 border-indigo-500 border-t-transparent border-r-transparent animate-pulse"></div>
+                                    <div class="text-center z-10">
+                                        <span id="quiz-score-num" class="text-3xl font-extrabold text-white heading-font block">80</span>
+                                        <span class="text-[10px] text-slate-500 uppercase tracking-wider font-semibold">Skor Akhir</span>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-4 max-w-xs mx-auto py-2 border-y border-slate-800/80">
+                                    <div class="text-center">
+                                        <span class="text-xs text-slate-400 block">Jawaban Benar</span>
+                                        <span id="quiz-correct-count" class="text-sm font-bold text-emerald-400">8</span>
+                                    </div>
+                                    <div class="text-center">
+                                        <span class="text-xs text-slate-400 block">Jawaban Salah</span>
+                                        <span id="quiz-wrong-count" class="text-sm font-bold text-red-400">2</span>
+                                    </div>
+                                </div>
+
+                                <div class="text-xs space-y-1">
+                                    <p id="quiz-status-feedback" class="font-bold text-cyan-400">Hebat! Kamu Menguasai Materi Ini dengan Baik.</p>
+                                    <p class="text-[10px] text-slate-500">Nilai kelulusan (KKM) minimum untuk evaluasi ini adalah 75.</p>
+                                </div>
+
+                                <div class="flex gap-2 justify-center pt-2">
+                                    <button onclick="resetQuiz()" class="px-4 py-2 bg-slate-900 hover:bg-slate-850 text-slate-300 border border-slate-800 rounded-lg text-xs font-semibold transition-all">
+                                        Ulangi Kuis
+                                    </button>
+                                    <button onclick="switchTab('tujuan')" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-xs font-semibold transition-all">
+                                        Kembali ke Beranda
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                
+                <!-- Left Panel Footer (Quick Help) -->
+                <footer class="h-8 bg-slate-950 border-t border-slate-850/80 px-4 flex items-center justify-between text-[10px] text-slate-500 shrink-0">
+                    <span>Aplikasi Media Pembelajaran v1.0</span>
+                    <span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Sistem Aktif</span>
+                </footer>
+            </section>
+
+            <!-- RIGHT PANEL: Assemblr 3D / AR Simulation Embed Area (50%) -->
+            <section class="w-1/2 h-full flex flex-col bg-slate-950">
+                
+                <!-- Simulation Frame Top Bar -->
+                <div class="h-12 bg-slate-950 px-4 border-b border-slate-800/80 flex items-center justify-between shrink-0">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-yellow-500"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-green-500"></span>
+                        <span class="text-slate-300 text-xs font-semibold ml-1.5 flex items-center gap-1.5">
+                            <i class="fa-solid fa-cube text-cyan-400"></i> Simulator Translasi 3D/AR
+                        </span>
+                    </div>
+
+                    <!-- Interactive controls for the right panel -->
+                    <div class="flex items-center gap-2">
+                        <button onclick="reloadSimulation()" class="text-xs text-slate-400 hover:text-slate-200 px-2 py-1 hover:bg-slate-900 rounded border border-slate-850 transition-all flex items-center gap-1">
+                            <i class="fa-solid fa-rotate-right text-[10px]"></i> Reload
+                        </button>
+                        <span class="text-[10px] bg-indigo-950 border border-indigo-900 text-indigo-300 font-extrabold px-2 py-0.5 rounded tracking-wide">
+                            ASSEMBLR EDU
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Simulation Main Embed Frame -->
+                <div class="flex-grow w-full h-full relative overflow-hidden bg-slate-950">
+                    
+                    <!-- Assemblr Edu Interactive Iframe Embed -->
+                    <iframe 
+                        id="simulation-iframe"
+                        src="https://app-edu.assemblrworld.com/id/creation/-Gg96Pv6VjSvgYfn8dGm" 
+                        class="w-full h-full border-0 rounded-b-xl"
+                        allow="xr-spatial-tracking; gyroscope; accelerometer; fullscreen"
+                        title="Simulasi Translasi Mobil 3D - Assemblr Edu">
+                    </iframe>
+
+                    <!-- AR / 3D Simulation Overlay Help Tooltip -->
+                    <div class="absolute bottom-4 left-4 right-4 bg-slate-950/80 backdrop-blur-md border border-slate-800/85 p-3 rounded-xl flex items-center gap-3 pointer-events-none">
+                        <div class="w-8 h-8 rounded-full bg-cyan-400/10 border border-cyan-400/20 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-circle-nodes text-cyan-400 text-sm"></i>
+                        </div>
+                        <div class="text-[10px]">
+                            <strong class="text-slate-200 block mb-0.5">Petunjuk Interaksi AR/3D:</strong>
+                            <span class="text-slate-400 block leading-tight">Drag mouse untuk memutar sudut pandang mobil 3D, gunakan scroll zoom-in/out, atau gunakan perangkat mobile untuk memproyeksikan mobil nyata di lantai kamarmu!</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- MAIN JAVASCRIPT FOR MOCKUP INTERACTIVITY -->
+    <script>
+        // State Management
+        let currentActiveTab = 'tujuan';
+        
+        // Tab switching controller
+        function switchTab(tabId) {
+            // Hide all tab contents
+            document.getElementById('content-tujuan').classList.add('hidden');
+            document.getElementById('content-materi').classList.add('hidden');
+            document.getElementById('content-evaluasi').classList.add('hidden');
+            
+            // Deactivate all tab buttons
+            document.getElementById('tab-tujuan').className = 'flex-1 py-2 px-3 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-2 text-slate-400 hover:text-slate-200';
+            document.getElementById('tab-materi').className = 'flex-1 py-2 px-3 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-2 text-slate-400 hover:text-slate-200';
+            document.getElementById('tab-evaluasi').className = 'flex-1 py-2 px-3 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-2 text-slate-400 hover:text-slate-200';
+            
+            // Show selected tab content and styling
+            document.getElementById('content-' + tabId).classList.remove('hidden');
+            document.getElementById('tab-' + tabId).className = 'flex-1 py-2 px-3 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-2 text-indigo-400 bg-indigo-950/40 border border-indigo-900/50';
+            
+            currentActiveTab = tabId;
+        }
+
+        // Mini Experiment Translasi Logic
+        function calculateTranslasi() {
+            const x = parseInt(document.getElementById('sim-x').value) || 0;
+            const y = parseInt(document.getElementById('sim-y').value) || 0;
+            const a = parseInt(document.getElementById('sim-a').value) || 0;
+            const b = parseInt(document.getElementById('sim-b').value) || 0;
+            
+            // Formula math operations
+            const xPrime = x + a;
+            const yPrime = y + b;
+            
+            // Update Visual Result Card
+            const resultBox = document.getElementById('sim-result');
+            resultBox.textContent = `P'(${xPrime}, ${yPrime})`;
+            
+            // Add mini calculation visual logs
+            resultBox.nextElementSibling.innerHTML = `x' = ${x} + ${a} = ${xPrime}<br>y' = ${y} + ${b} = ${yPrime}`;
+            
+            // Animation trigger for output
+            resultBox.classList.add('scale-105', 'text-emerald-300');
+            setTimeout(() => {
+                resultBox.classList.remove('scale-105', 'text-emerald-300');
+            }, 300);
+        }
+
+        // Quiz / Evaluation Data & Logic
+        const quizQuestions = [
+            {
+                question: "Bayangan titik A(3, -5) oleh translasi T = (-2, 4) adalah...",
+                options: ["A. (1, -1)", "B. (-1, 1)", "C. (5, -9)", "D. (-5, 9)", "E. (1, 1)"],
+                correct: 0
+            },
+            {
+                question: "Titik B' adalah bayangan dari titik B(2, 7) oleh translasi T. Jika koordinat B' adalah (8, 3), komponen translasi T yang memindahkannya adalah...",
+                options: ["A. (6, 4)", "B. (-6, 4)", "C. (6, -4)", "D. (-6, -4)", "E. (10, 10)"],
+                correct: 2
+            },
+            {
+                question: "Jika titik P(x, y) ditranslasikan oleh T = (4, -3) menghasilkan bayangan P'(2, 5), maka koordinat titik asal P adalah...",
+                options: ["A. (6, 2)", "B. (-2, 8)", "C. (2, -8)", "D. (-2, -8)", "E. (6, 8)"],
+                correct: 1
+            },
+            {
+                question: "Bayangan garis y = 2x - 3 oleh translasi T = (3, 2) adalah...",
+                options: ["A. y = 2x - 7", "B. y = 2x + 7", "C. y = 2x - 11", "D. y = 2x - 4", "E. y = 2x + 4"],
+                correct: 0
+            },
+            {
+                question: "Titik C(-1, 6) ditranslasikan oleh T1 = (5, -2) dilanjutkan translasi T2 = (-3, -4). Bayangan akhir titik C adalah...",
+                options: ["A. (1, 0)", "B. (4, 4)", "C. (-1, -6)", "D. (1, 4)", "E. (-4, 0)"],
+                correct: 0
+            },
+            {
+                question: "Bayangan lingkaran (x - 1)² + (y + 2)² = 9 oleh translasi T = (-2, 3) adalah...",
+                options: ["A. (x + 1)² + (y - 1)² = 9", "B. (x - 3)² + (y + 5)² = 9", "C. (x + 1)² + (y + 1)² = 9", "D. (x - 1)² + (y - 1)² = 9", "E. (x + 3)² + (y - 5)² = 9"],
+                correct: 0
+            },
+            {
+                question: "Sebuah mobil berada di posisi awal M(10, 20) dalam koordinat simulator GPS. Mobil tersebut ditranslasikan oleh T = (15, -8). Posisi akhir mobil M' yang benar adalah...",
+                options: ["A. M'(25, 28)", "B. M'(25, 12)", "C. M'(-5, 12)", "D. M'(25, -28)", "E. M'(-5, 28)"],
+                correct: 1
+            },
+            {
+                question: "Jika garis 3x - 2y + 6 = 0 ditranslasikan oleh T = (a, b) menghasilkan bayangan 3x - 2y + 1 = 0, hubungan nilai a dan b yang benar adalah...",
+                options: ["A. 3a + 2b = 5", "B. 3a - 2b = -5", "C. 2a - 3b = 5", "D. 3a - 2b = 5", "E. 2a + 3b = -5"],
+                correct: 3
+            },
+            {
+                question: "Bayangan kurva parabolik y = x² - 4x + 3 oleh pergeseran sejauh 2 satuan ke kanan dan 1 satuan ke bawah adalah...",
+                options: ["A. y = x² - 8x + 14", "B. y = x² - 8x + 16", "C. y = x² - 4x + 14", "D. y = x² + 8x + 14", "E. y = x² - 4x + 2"],
+                correct: 0
+            },
+            {
+                question: "Diketahui matriks pergeseran T = (k - 1, 2k) memindahkan titik awal D(2, -3) ke bayangan D'(5, 5). Nilai dari k yang memenuhi translasi tersebut adalah...",
+                options: ["A. 1", "B. 2", "C. 3", "D. 4", "E. 5"],
+                correct: 3
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let selectedAnswers = Array(10).fill(null);
+
+        function startQuiz() {
+            document.getElementById('quiz-intro').classList.add('hidden');
+            document.getElementById('quiz-panel').classList.remove('hidden');
+            document.getElementById('quiz-result-panel').classList.add('hidden');
+            
+            currentQuestionIndex = 0;
+            selectedAnswers = Array(10).fill(null);
+            
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const currentQ = quizQuestions[currentQuestionIndex];
+            
+            // Progress Update
+            document.getElementById('quiz-question-number').textContent = `Soal ${currentQuestionIndex + 1} dari 10`;
+            const percentProgress = Math.round(((currentQuestionIndex + 1) / 10) * 100);
+            document.getElementById('quiz-progress-percent').textContent = `Selesai: ${percentProgress}%`;
+            document.getElementById('quiz-progress-bar').style.width = `${percentProgress}%`;
+
+            // Question Text
+            document.getElementById('quiz-question-text').textContent = currentQ.question;
+
+            // Clear & Render Options
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = '';
+
+            currentQ.options.forEach((optionText, optIdx) => {
+                const btn = document.createElement('button');
+                btn.className = `w-full text-left py-2.5 px-4 rounded-lg text-xs font-semibold border transition-all flex items-center justify-between ${
+                    selectedAnswers[currentQuestionIndex] === optIdx
+                    ? 'bg-indigo-950/80 border-indigo-500 text-indigo-300 shadow-md shadow-indigo-950/40'
+                    : 'bg-slate-900/60 border-slate-800 text-slate-300 hover:bg-slate-850 hover:border-slate-750'
+                }`;
+                btn.onclick = () => selectOption(optIdx);
+                
+                // Content of option
+                btn.innerHTML = `
+                    <span>${optionText}</span>
+                    <span class="w-4 h-4 rounded-full border ${
+                        selectedAnswers[currentQuestionIndex] === optIdx
+                        ? 'border-indigo-400 bg-indigo-500/20 flex items-center justify-center'
+                        : 'border-slate-750'
+                    }">
+                        ${selectedAnswers[currentQuestionIndex] === optIdx ? '<span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>' : ''}
+                    </span>
+                `;
+                optionsContainer.appendChild(btn);
+            });
+
+            // Adjust navigation buttons
+            document.getElementById('btn-quiz-prev').disabled = currentQuestionIndex === 0;
+            document.getElementById('btn-quiz-prev').style.opacity = currentQuestionIndex === 0 ? '0.5' : '1';
+
+            if (currentQuestionIndex === 9) {
+                document.getElementById('btn-quiz-next').innerHTML = 'Selesaikan Kuis <i class="fa-solid fa-flag-checkered text-emerald-400 ml-1.5"></i>';
+                document.getElementById('btn-quiz-next').className = 'px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-slate-950 rounded-lg text-xs font-bold flex items-center transition-all';
+            } else {
+                document.getElementById('btn-quiz-next').innerHTML = 'Berikutnya <i class="fa-solid fa-arrow-right"></i>';
+                document.getElementById('btn-quiz-next').className = 'px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all';
+            }
+        }
+
+        function selectOption(optIdx) {
+            selectedAnswers[currentQuestionIndex] = optIdx;
+            renderQuestion();
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                renderQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < 9) {
+                currentQuestionIndex++;
+                renderQuestion();
+            } else {
+                calculateQuizResult();
+            }
+        }
+
+        function calculateQuizResult() {
+            let correctCount = 0;
+            selectedAnswers.forEach((ans, idx) => {
+                if (ans === quizQuestions[idx].correct) {
+                    correctCount++;
+                }
+            });
+
+            const score = correctCount * 10;
+            const wrongCount = 10 - correctCount;
+
+            // Display Results
+            document.getElementById('quiz-panel').classList.add('hidden');
+            document.getElementById('quiz-result-panel').classList.remove('hidden');
+
+            document.getElementById('quiz-score-num').textContent = score;
+            document.getElementById('quiz-correct-count').textContent = correctCount;
+            document.getElementById('quiz-wrong-count').textContent = wrongCount;
+
+            const feedbackEl = document.getElementById('quiz-status-feedback');
+            if (score >= 90) {
+                feedbackEl.textContent = "Sempurna! Kamu Memahami Konsep Pergeseran dengan Luar Biasa.";
+                feedbackEl.className = "font-bold text-emerald-400";
+            } else if (score >= 75) {
+                feedbackEl.textContent = "Bagus Sekali! Nilaimu Berhasil Melebihi Batas KKM.";
+                feedbackEl.className = "font-bold text-cyan-400";
+            } else {
+                feedbackEl.textContent = "Jangan Putus Asa! Coba Pelajari Lagi Teori & Simulasi 3D lalu Ulangi.";
+                feedbackEl.className = "font-bold text-amber-500";
+            }
+        }
+
+        function resetQuiz() {
+            document.getElementById('quiz-result-panel').classList.add('hidden');
+            document.getElementById('quiz-intro').classList.remove('hidden');
+        }
+
+        // Assemblr Edu Action Controller
+        function reloadSimulation() {
+            const iframe = document.getElementById('simulation-iframe');
+            iframe.src = iframe.src;
+        }
+    </script>
+</body>
+</html>
